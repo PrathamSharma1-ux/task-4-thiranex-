@@ -3,47 +3,28 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Pratham's Portfolio Website">
-    <meta name="keywords" content="Portfolio, Web Developer, HTML5">
-    <meta name="author" content="Pratham">
-    <title>semantic tags practise </title>
-
+    <title>To-Do App</title>
     <link rel="stylesheet" href="style.css">
 </head>
-<body >
+<body>
 
-<header>
-    <h1>hello users :)</h1>
+    <div class="container">
+        <h1>To-Do List</h1>
 
-    <nav aria-label="Main Navigation">
-        <ul>
-            <li><a href="about.html"> Go to About</a></li>
-            <li><a href="projects.html"> Check Projects</a></li>
+        <div class="input-section">
+            <input type="text" id="taskInput" placeholder="Enter a task">
+            <button id="addBtn">Add</button>
+        </div>
 
-        </ul>
-    </nav>
-</header>
+        <div class="filters">
+            <button data-filter="all">All</button>
+            <button data-filter="active">Active</button>
+            <button data-filter="completed">Completed</button>
+        </div>
 
-<main>
+        <ul id="taskList"></ul>
+    </div>
 
-    <section aria-labelledby="skills-heading">
-        <h2 id="skills-heading"> Here are my skills :-Skills </h2>
-
-       
-            <h3>HTML5</h3>
-            <p>Semantic and accessible web pages.</p>
-            <h3>CSS3</h3>
-            <p>Responsive layouts and styling.</p>     
-            <h3>JavaScript</h3>
-            <p>Interactive web applications.</p>
-        
-    </section>
-
-</main>
-
-<footer>
-    <p>Thank you</p>
-</footer>
-
+    <script src="script.js"></script>
 </body>
 </html>

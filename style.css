@@ -1,94 +1,85 @@
-
-/* applis to all */
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-}
- /*   for smoothness  */
-html{
-    scroll-behavior:smooth;
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
-
-
-body{
-    background:var(--bg);
-    color:var(--text);
-    font-family:Arial, Helvetica, sans-serif;
-    line-height:1.6;
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f4f4;
+    display: flex;
+    justify-content: center;
+    padding: 40px;
 }
 
-
-/* header sec..... */
-
-header{
-    background:white;
-    padding:20px;
-    box-shadow:var(--shadow);
+.container {
+    width: 100%;
+    max-width: 600px;
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
 }
 
-header h1{
-    text-align:center;
-    margin-bottom:15px;
+h1 {
+    text-align: center;
+    margin-bottom: 20px;
 }
 
-nav ul{
-    list-style:none;
-    display:flex;
-    justify-content:center;
-    gap:20px;
+.input-section {
+    display: flex;
+    gap: 10px;
 }
 
-nav a{
-    text-decoration:none;
-    color:var(--primary);
-    font-weight:bold;
+input {
+    flex: 1;
+    padding: 10px;
 }
 
-nav a:hover{
-    text-decoration:underline;
-}
-/*   main sec....    */
-main{
-    width:90%;
-    max-width:1000px;
-    margin:0px auto;
+#addBtn {
+    padding: 10px 15px;
+    cursor: pointer;
 }
 
-
-section{
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
-    gap:40px;
-    margin-left: 200px;
-    /* margin-top: 100px; */
-    /* margin-bottom: 200px; */
+.filters {
+    margin: 20px 0;
+    display: flex;
+    gap: 10px;
+    justify-content: center;
 }
 
-section h2{
-    grid-column:1/-1;
-    /* text-align:center; */
-    margin-bottom:20px;
-    margin-left: 120px;
-   
-}
-section h3,
-section p{
-    /* background:var(--card); */
-    /* margin-left: 20px; */
-    padding:15px;
-    border-radius:10px;
-    box-shadow:var(--shadow);
-    color:beige;
-    background:linear-gradient(to right,rgb(230, 88, 194),rgb(111, 8, 111));
+.filters button {
+    padding: 8px 12px;
+    cursor: pointer;
 }
 
-/* footer sec..... */
-footer{
-    text-align:center;
-    padding:20px;
-    background:white;
-    margin-top:40px;
-    box-shadow:0 -2px 10px rgba(0,0,0,0.05);
+#taskList {
+    list-style: none;
+}
+
+.task {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #eee;
+    padding: 10px;
+    margin-bottom: 10px;
+    border-radius: 6px;
+}
+
+.task-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.completed {
+    text-decoration: line-through;
+    color: gray;
+}
+
+.actions button {
+    margin-left: 5px;
+    padding: 5px 8px;
+    cursor: pointer;
 }
