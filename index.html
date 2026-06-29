@@ -1,30 +1,407 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>To-Do App</title>
-    <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Weather Dashboard</title>
+<style>
+  :root{
+    --sky-top:#d4d9e2;
+    --sky-bottom:#2a5298;
+    --card-bg:#ffffff;
+    --text-dark:#1c1c1c;
+    --text-muted:#6b7280;
+    --accent:#ff8a00;
+    --error:#d62828;
+  }
+
+  *{box-sizing:border-box;}
+
+  body{
+    margin:0;
+    min-height:100vh;
+    font-family:'Segoe UI', Arial, sans-serif;
+    background:linear-gradient(160deg, var(--sky-top), var(--sky-bottom));
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:30px 15px;
+  }
+
+  .dashboard{
+    background:var(--card-bg);
+    border-radius:10px;
+    width:100%;
+    max-width:480px;
+    padding:30px 28px;
+    box-shadow:0 20px 50px rgba(0,0,0,0.25);
+  }
+
+  h1{
+    margin:0 0 4px;
+    font-size:24px;
+    color:var(--text-dark);
+    text-align:center;
+  }
+
+  .subtitle{
+    text-align:center;
+    color:var(--text-muted);
+    font-size:13px;
+    margin-bottom:22px;
+  }
+
+  .search-box{
+    display:flex;
+    gap:8px;
+    margin-bottom:22px;
+  }
+
+  #cityInput{
+    flex:1;
+    padding:12px 14px;
+    border:1px solid #d1d5db;
+    border-radius:10px;
+    font-size:15px;
+    outline:none;
+  }
+
+  #cityInput:focus{
+    border-color:var(--accent);
+  }
+
+  #searchBtn{
+    padding:12px 18px;
+    border:none;
+    border-radius:10px;
+    background-color: rgb(194, 130, 215);
+    color:rgb(0, 0, 0);
+    font-weight:600;
+    cursor:pointer;
+    font-size:15px;
+  }
+
+  /* #searchBtn:disabled{
+    opacity:0.6;
+    cursor:not-allowed;
+  } */
+
+  #searchBtn:hover{
+    background-color:rgb(0, 0, 0);
+    color:pink;
+    box-shadow: #2a5298;
+  }
+  .status{
+    text-align:center;
+    padding:30px 0;
+    color:var(--text-muted);
+    font-size:14px;
+  }
+
+  .error-box{
+    background:#fdecec;
+    color:var(--error);
+    border:1px solid #f5b7b7;
+    padding:12px 14px;
+    border-radius:10px;
+    font-size:14px;
+    text-align:center;
+    display:none;
+  }
+
+  .weather-card{
+    display:none;
+  }
+
+  .location{
+    text-align:center;
+    margin-bottom:6px;
+  }
+
+  .location h2{
+    margin:0;
+    font-size:20px;
+    color:var(--text-dark);
+  }
+
+  .location span{
+    font-size:12px;
+    color:var(--text-muted);
+  }
+
+  .main-temp{
+    text-align:center;
+    margin:14px 0 6px;
+  }
+
+  .main-temp .emoji{
+    font-size:54px;
+    line-height:1;
+  }
+
+  .main-temp .temp{
+    font-size:46px;
+    font-weight:700;
+    color:var(--text-dark);
+  }
+
+  .main-temp .desc{
+    color:var(--text-muted);
+    font-size:14px;
+    margin-top:2px;
+  }
+
+  .metrics{
+    display:grid;
+    grid-template-columns:1fr 1fr 1fr;
+    gap:10px;
+    margin-top:20px;
+  }
+
+  .metric{
+    background:#f5f7fa;
+    border-radius:12px;
+    padding:14px 8px;
+    text-align:center;
+  }
+
+  .metric .label{
+    font-size:11px;
+    color:var(--text-muted);
+    text-transform:uppercase;
+    letter-spacing:0.5px;
+  }
+
+  .metric .value{
+    font-size:17px;
+    font-weight:600;
+    color:var(--text-dark);
+    margin-top:4px;
+  }
+
+  .updated-at{
+    text-align:center;
+    margin-top:18px;
+    font-size:11px;
+    color:var(--text-muted);
+  }
+</style>
 </head>
 <body>
 
-    <div class="container">
-        <h1>To-Do List</h1>
+  <div class="dashboard">
+    <h1>Search For <Weather class=""></Weather></h1>
+    <p class="subtitle">Search any city for live weather data</p>
 
-        <div class="input-section">
-            <input type="text" id="taskInput" placeholder="Enter a task">
-            <button id="addBtn">Add</button>
-        </div>
-
-        <div class="filters">
-            <button data-filter="all">All</button>
-            <button data-filter="active">Active</button>
-            <button data-filter="completed">Completed</button>
-        </div>
-
-        <ul id="taskList"></ul>
+    <div class="search-box">
+      <input type="text" id="cityInput" placeholder="Enter your city">
+      <button id="searchBtn">Search</button>
     </div>
 
-    <script src="script.js"></script>
+    <div id="statusBox" class="status">Loading default city...</div>
+    <div id="errorBox" class="error-box"></div>
+
+    <div id="weatherCard" class="weather-card">
+      <div class="location">
+        <h2 id="cityName">--</h2>
+        <span id="cityMeta">--</span>
+      </div>
+
+      <div class="main-temp">
+        <div class="emoji" id="weatherEmoji">☀️</div>
+        <div class="temp" id="temperature">--°C</div>
+        <div class="desc" id="weatherDesc">--</div>
+      </div>
+
+      <div class="metrics">
+        <div class="metric">
+          <div class="label">Humidity</div>
+          <div class="value" id="humidity">--%</div>
+        </div>
+        <div class="metric">
+          <div class="label">Wind Speed</div>
+          <div class="value" id="windSpeed">-- km/h</div>
+        </div>
+        <div class="metric">
+          <div class="label">Feels Like</div>
+          <div class="value" id="feelsLike">--°C</div>
+        </div>
+      </div>
+
+      <div class="updated-at" id="updatedAt"></div>
+    </div>
+  </div>
+
+<script>
+
+  const cityInput   = document.getElementById('cityInput');
+  const searchBtn   = document.getElementById('searchBtn');
+  const statusBox   = document.getElementById('statusBox');
+  const errorBox    = document.getElementById('errorBox');
+  const weatherCard = document.getElementById('weatherCard');
+
+  const cityNameEl  = document.getElementById('cityName');
+  const cityMetaEl  = document.getElementById('cityMeta');
+  const emojiEl     = document.getElementById('weatherEmoji');
+  const tempEl      = document.getElementById('temperature');
+  const descEl      = document.getElementById('weatherDesc');
+  const humidityEl  = document.getElementById('humidity');
+  const windEl      = document.getElementById('windSpeed');
+  const feelsEl     = document.getElementById('feelsLike');
+  const updatedEl   = document.getElementById('updatedAt');
+
+  function decodeWeatherCode(code) {
+    const map = {
+      0:  ['Clear sky', '☀️'],
+      1:  ['Mainly clear', '🌤️'],
+      2:  ['Partly cloudy', '⛅'],
+      3:  ['Overcast', '☁️'],
+      45: ['Fog', '🌫️'],
+      48: ['Freezing fog', '🌫️'],
+      51: ['Light drizzle', '🌦️'],
+      53: ['Moderate drizzle', '🌦️'],
+      55: ['Dense drizzle', '🌧️'],
+      61: ['Slight rain', '🌧️'],
+      63: ['Moderate rain', '🌧️'],
+      65: ['Heavy rain', '🌧️'],
+      71: ['Slight snow', '🌨️'],
+      73: ['Moderate snow', '🌨️'],
+      75: ['Heavy snow', '❄️'],
+      80: ['Rain showers', '🌦️'],
+      81: ['Moderate showers', '🌧️'],
+      82: ['Violent showers', '⛈️'],
+      95: ['Thunderstorm', '⛈️'],
+      96: ['Thunderstorm w/ hail', '⛈️'],
+      99: ['Thunderstorm w/ hail', '⛈️']
+    };
+    return map[code] || ['Unknown', '🌡️'];
+  }
+
+  // converting city name into long..../latitudes.....
+  async function getCoordinates(city) {
+    const url = `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(city)}&count=1&language=en&format=json`;
+
+    let response;
+    try {
+      response = await fetch(url);
+    } catch (networkErr) {
+      throw new Error('Network error: could not reach the location service. Check your internet connection.');
+    }
+
+    if (!response.ok) {
+      throw new Error(`Location service error (status ${response.status}). Please try again later.`);
+    }
+
+    const data = await response.json();
+
+    if (!data.results || data.results.length === 0) {
+      throw new Error(`No city found with the name "${city}". Check the spelling and try again.`);
+    }
+
+    const place = data.results[0];
+    return {
+      latitude: place.latitude,
+      longitude: place.longitude,
+      name: place.name,
+      country: place.country || '',
+      admin1: place.admin1 || ''
+    };
+  }
+
+  // ---- Step 2: Fetch live weather for those coordinates ----
+  async function getWeather(latitude, longitude) {
+    const url = `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}` +
+                `&current=temperature_2m,relative_humidity_2m,apparent_temperature,wind_speed_10m,weather_code` +
+                `&timezone=auto`;
+
+    let response;
+    try {
+      response = await fetch(url);
+    } catch (networkErr) {
+      throw new Error('Network error: could not reach the weather service. Check your internet connection.');
+    }
+
+    if (!response.ok) {
+      throw new Error(`Weather service error (status ${response.status}). Please try again later.`);
+    }
+
+    const data = await response.json();
+
+    if (!data.current) {
+      throw new Error('Weather data was not in the expected format.');
+    }
+
+    return data.current;
+  }
+
+  function showStatus(message) {
+    statusBox.style.display = 'block';
+    statusBox.textContent = message;
+    errorBox.style.display = 'none';
+    weatherCard.style.display = 'none';
+  }
+
+  function showError(message) {
+    statusBox.style.display = 'none';
+    weatherCard.style.display = 'none';
+    errorBox.style.display = 'block';
+    errorBox.textContent = message;
+  }
+
+  function showWeather(location, current) {
+    statusBox.style.display = 'none';
+    errorBox.style.display = 'none';
+    weatherCard.style.display = 'block';
+
+    const [desc, emoji] = decodeWeatherCode(current.weather_code);
+
+    cityNameEl.textContent = location.name;
+    cityMetaEl.textContent = [location.admin1, location.country].filter(Boolean).join(', ');
+
+    emojiEl.textContent = emoji;
+    tempEl.textContent = `${Math.round(current.temperature_2m)}°C`;
+    descEl.textContent = desc;
+
+    humidityEl.textContent = `${current.relative_humidity_2m}%`;
+    windEl.textContent = `${current.wind_speed_10m} km/h`;
+    feelsEl.textContent = `${Math.round(current.apparent_temperature)}°C`;
+
+    const now = new Date();
+    updatedEl.textContent = `Last updated: ${now.toLocaleTimeString()}`;
+  }
+
+
+  async function searchWeather(city) {
+    if (!city || !city.trim()) {
+      showError('Please type a city name.');
+      return;
+    }
+
+    searchBtn.disabled = true;
+    showStatus(`Fetching weather for "${city}"...`);
+
+    try {
+      const location = await getCoordinates(city.trim());
+      const current = await getWeather(location.latitude, location.longitude);
+      showWeather(location, current);
+    } catch (err) {
+      showError(err.message || 'Something went wrong while fetching the weather.');
+    } finally {
+      searchBtn.disabled = false;
+    }
+  }
+
+  searchBtn.addEventListener('click', () => searchWeather(cityInput.value));
+
+  cityInput.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') searchWeather(cityInput.value);
+  });
+
+  window.addEventListener('DOMContentLoaded', () => {
+    searchWeather('Delhi');
+  });
+</script>
+
 </body>
 </html>
+
